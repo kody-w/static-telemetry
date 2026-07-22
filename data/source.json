@@ -1,0 +1,63 @@
+{
+  "epoch": "2026-01-15T12:00:00.000Z",
+  "namespace": "c31aa270-3a4a-4232-b329-1a18c29595da",
+  "tenant": {
+    "name": "Aster Lane Office Systems",
+    "network": "Aster Lane Telemetry Network",
+    "crm": "https://kody-w.github.io/static-dynamics-365/api/data/v9.2"
+  },
+  "assets": [
+    ["059d770c-6eae-5d31-a411-ca40a2763c9f", "Juniper Ridge Furnishings AsterPrint C620 02", "c1a2f414-65d9-5eaa-8e61-4d0ea0ee08c9", "Juniper Ridge Furnishings", "AsterPrint C620"],
+    ["08842cfb-9aa4-57bb-af59-3a3e76710d8d", "Maple Thread Textiles AsterPrint C620 10", "207fee26-8125-54c4-a95a-bb16c9d7d820", "Maple Thread Textiles", "AsterPrint C620"],
+    ["0ab64e13-b6c8-557b-b138-6f7e534d24b6", "Harbor Pine Consulting AsterPrint M420 09", "6f62958a-51e5-5281-aea1-e9e87113c557", "Harbor Pine Consulting", "AsterPrint M420"],
+    ["21ff95cf-20cd-5b8e-a133-2fd049d9ec93", "Marigold Field Services ScanDock S12 03", "444f7220-449d-59df-b554-7963db554389", "Marigold Field Services", "ScanDock S12"],
+    ["3dca28c4-67c4-5ba4-9b3a-5d3856eb4fd5", "Granite Finch Labs Mobile Cart M8 12", "f0e7aea1-3987-5ff5-bf0b-ada31142c7c5", "Granite Finch Labs", "Mobile Cart M8"],
+    ["550ff32a-09bc-5d69-a80b-91f2fd865653", "Foxglove Learning ScanDock S12 11", "b01b48b7-b1b7-52a2-92c0-f4c4af6fb15b", "Foxglove Learning", "ScanDock S12"],
+    ["5659bcd6-6238-58da-a4c8-9ab17baa6b9a", "Willow Brook Legal AsterPrint C620 18", "d42aa789-9c52-5351-88a2-44703115c00d", "Willow Brook Legal", "AsterPrint C620"],
+    ["565ff3fc-2f0a-550c-9dbe-c44e8d77f981", "Silver Elm Logistics Toner Pack Color 08", "3fc54bdc-3eae-526d-bc1d-62079582afcf", "Silver Elm Logistics", "Toner Pack Color"],
+    ["5a0dd698-2aa1-50f3-b130-c348f89ac61c", "Blue Heron Stationery Mobile Cart M8 04", "3202c83c-b7a4-5374-b1b9-656239ed6aae", "Blue Heron Stationery", "Mobile Cart M8"],
+    ["72a20898-fbb7-5523-b5ff-4ee8b4be2822", "Marigold Field Services Toner Pack Black 15", "444f7220-449d-59df-b554-7963db554389", "Marigold Field Services", "Toner Pack Black"],
+    ["77b07e33-978a-5431-96db-950d99a8d476", "Willow Brook Legal Finisher F2 06", "d42aa789-9c52-5351-88a2-44703115c00d", "Willow Brook Legal", "Finisher F2"],
+    ["8214bc2f-5151-5648-8583-67a3afb0cf91", "Orchard Signal Works Toner Pack Black 07", "5e71a142-ce28-54eb-9dbf-18e2333983a7", "Orchard Signal Works", "Toner Pack Black"],
+    ["85b19c1d-b0cc-5eeb-ae16-104b6ea9c8e2", "Blue Heron Stationery Toner Pack Color 16", "3202c83c-b7a4-5374-b1b9-656239ed6aae", "Blue Heron Stationery", "Toner Pack Color"],
+    ["960b8d58-9e24-5a33-a4c4-63167835115c", "Copper Kite Design Sensor Kit K4 05", "ae5dc717-e879-50f9-9a2f-4a5cbea7a4b6", "Copper Kite Design", "Sensor Kit K4"],
+    ["9b96fd6c-6d00-5f97-8199-b8730a5da34f", "Cedar Hollow Printing Sensor Kit K4 13", "6dcddefb-2e05-5c03-85de-e1747995ecb9", "Cedar Hollow Printing", "Sensor Kit K4"],
+    ["c14bc5f1-38b5-5a41-a5fb-e85bf957595f", "Cedar Hollow Printing AsterPrint M420 01", "6dcddefb-2e05-5c03-85de-e1747995ecb9", "Cedar Hollow Printing", "AsterPrint M420"],
+    ["d025973b-ba02-5a1e-a7d3-9bb6ed9bbe09", "Copper Kite Design AsterPrint M420 17", "ae5dc717-e879-50f9-9a2f-4a5cbea7a4b6", "Copper Kite Design", "AsterPrint M420"],
+    ["f1fa5195-545c-550f-8824-1689203769c8", "Juniper Ridge Furnishings Finisher F2 14", "c1a2f414-65d9-5eaa-8e61-4d0ea0ee08c9", "Juniper Ridge Furnishings", "Finisher F2"]
+  ],
+  "sites": [
+    ["c26e018e-1a3c-5ddf-86e9-2892b23b5588", "Granite Peak Manufacturing", "Line 3 machining cell", "CNC spindle S-300", "CAS-260132"],
+    ["54da2520-5321-5883-bf4f-ef59792b8214", "Harbor Lights Grocery", "Aisle four refrigeration case", "Refrigeration case R-4", "CAS-260138"],
+    ["23ccddd5-4641-55d1-9e10-a67d299be94b", "Prairie Wind Energy Cooperative", "Substation feeder seven", "Feeder breaker F-7", "CAS-260128"]
+  ],
+  "sensors": [
+    ["fuser_temperature", "asset", 0],
+    ["fuser_temperature", "asset", 1],
+    ["fuser_temperature", "asset", 2],
+    ["power_draw", "asset", 3],
+    ["battery_charge", "asset", 4],
+    ["power_draw", "asset", 5],
+    ["fuser_temperature", "asset", 6],
+    ["supply_level", "asset", 7],
+    ["battery_charge", "asset", 8],
+    ["supply_level", "asset", 9],
+    ["vibration", "asset", 10],
+    ["supply_level", "asset", 11],
+    ["supply_level", "asset", 12],
+    ["ambient_humidity", "asset", 13],
+    ["ambient_humidity", "asset", 14],
+    ["fuser_temperature", "asset", 15],
+    ["fuser_temperature", "asset", 16],
+    ["vibration", "asset", 17],
+    ["spindle_vibration", "site", 0],
+    ["case_temperature", "site", 1],
+    ["feeder_load", "site", 2]
+  ],
+  "anomalies": [
+    [18, "vibration_spike", "critical", 7.5, 9.4, 420, 447, "active", "Spindle vibration spike on line three"],
+    [19, "temperature_excursion", "critical", 8.0, 8.6, 560, 583, "active", "Refrigeration temperature excursion on aisle four"],
+    [20, "load_fault", "warning", 95.0, 38.0, 230, 257, "active", "Feeder load fault window on substation feeder seven"]
+  ],
+  "manual_alerts": []
+}

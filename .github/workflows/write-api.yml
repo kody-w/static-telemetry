@@ -1,0 +1,90 @@
+name: Write API (Issues bridge)
+
+# Near-real-time CRUD for a static telemetry network: an issue titled
+# "[TEL] ..." carrying a ```json telemetry-write/1.0 command mutates
+# data/source.json, the deterministic build regenerates every fixture,
+# the test suite gates the change, and the push triggers the Pages
+# deploy — so a write becomes globally readable JSON in about a minute.
+# No server.
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write # dispatch the Pages deploy (GITHUB_TOKEN pushes don't retrigger workflows)
+
+# Writes are serialized — each rebuild derives from the previous commit.
+concurrency:
+  group: write-api
+  cancel-in-progress: false
+
+jobs:
+  write:
+    if: startsWith(github.event.issue.title, '[TEL]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Process write command
+        id: write
+        run: python3 scripts/process_write_issue.py --event-path "$GITHUB_EVENT_PATH"
+
+      - name: Rebuild deterministic fixtures
+        run: python3 build.py
+
+      - name: Run Python tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ site/
+          git commit -m "Write API: issue #${{ github.event.issue.number }} — ${{ github.event.issue.title }}"
+          git pull --rebase origin main
+          git push origin main
+
+      # A GITHUB_TOKEN push does not retrigger workflows, so the Pages
+      # deploy must be dispatched explicitly or the write never goes live.
+      - name: Deploy the updated API
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml --ref main
+
+      - name: Receipt — close issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > receipt.md <<'RECEIPT'
+          **Write committed.** The global API redeploys in ~1 minute.
+
+          ```json
+          RECEIPT
+          echo '${{ steps.write.outputs.receipt }}' | python3 -m json.tool >> receipt.md
+          printf '```\n' >> receipt.md
+          gh issue comment ${{ github.event.issue.number }} --body-file receipt.md
+          gh issue close ${{ github.event.issue.number }}
+
+      - name: Receipt — reject invalid command
+        if: failure() && steps.write.outputs.ok == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > receipt.md <<'RECEIPT'
+          **Write rejected.** Nothing was changed.
+
+          ```json
+          RECEIPT
+          echo '${{ steps.write.outputs.receipt }}' | python3 -m json.tool >> receipt.md
+          printf '```\n' >> receipt.md
+          gh issue comment ${{ github.event.issue.number }} --body-file receipt.md
+          gh issue close ${{ github.event.issue.number }}

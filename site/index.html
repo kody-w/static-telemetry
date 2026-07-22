@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Static Telemetry — deterministic industrial sensor API</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --border: #30363d;
+    --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff;
+    --good: #3fb950; --warn: #d29922; --crit: #f85149;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  header { display: flex; align-items: center; gap: .9rem; margin-bottom: .4rem; }
+  header svg { flex: none; }
+  h1 { font-size: 1.7rem; margin: 0; }
+  .sub { color: var(--muted); margin: 0 0 1.6rem; }
+  section { background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.1rem 1.3rem; margin: 1.1rem 0; }
+  h2 { font-size: 1.05rem; margin: 0 0 .7rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { text-align: left; padding: .38rem .5rem; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  pre { background: #0a0d12; border: 1px solid var(--border); border-radius: 6px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: .84rem; }
+  .pill { display: inline-block; padding: 0 .5rem; border-radius: 999px;
+    font-size: .78rem; border: 1px solid var(--border); color: var(--muted); }
+  .sev-critical { color: var(--crit); border-color: var(--crit); }
+  .sev-warning { color: var(--warn); border-color: var(--warn); }
+  .count { color: var(--good); font-variant-numeric: tabular-nums; }
+  footer { color: var(--muted); font-size: .85rem; margin-top: 2rem; }
+  .disclaimer { color: var(--muted); font-size: .85rem; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+      <rect x="1" y="1" width="38" height="38" rx="8" fill="none" stroke="#58a6ff" stroke-width="2"/>
+      <polyline points="6,26 12,26 16,14 21,32 25,20 28,24 34,24"
+        fill="none" stroke="#3fb950" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+    <h1>Static Telemetry</h1>
+  </header>
+  <p class="sub">A deterministic, zero-dependency industrial sensor telemetry API served as
+  static JSON — sensors, alerts, and seven days of 15-minute time series per sensor.
+  Every sensor joins to a real record in the
+  <a href="https://kody-w.github.io/static-dynamics-365/">Static Dynamics 365</a> tenant
+  (Aster Lane Office Systems) by customer asset id or account id, so agents can walk
+  telemetry &rarr; CRM asset &rarr; work order across both static APIs.</p>
+
+  <section>
+    <h2>Collections</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Endpoint</th><th>Records</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><a href="api/v1/sensors.json">api/v1/sensors.json</a></td>
+          <td class="count" id="sensor-count">…</td>
+          <td>Sensor registry — type, unit, CRM asset/account join keys, readings URL</td>
+        </tr>
+        <tr>
+          <td><a href="api/v1/alerts.json">api/v1/alerts.json</a></td>
+          <td class="count" id="alert-count">…</td>
+          <td>Alert feed — seeded anomaly windows plus manual observations from the Write API</td>
+        </tr>
+        <tr>
+          <td><code>api/v1/readings/&lt;sensor_id&gt;.json</code></td>
+          <td class="count" id="series-count">…</td>
+          <td>Per-sensor time series — 672 points at 15-minute intervals (7 days)</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Seeded anomaly windows</h2>
+    <div class="scroll"><table id="anomaly-table">
+      <thead><tr><th>Alert</th><th>Severity</th><th>Account</th><th>CRM case</th><th>Window (UTC)</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Sensors</h2>
+    <div class="scroll"><table id="sensor-table">
+      <thead><tr><th>Code</th><th>Type</th><th>Unit</th><th>Asset / site</th><th>Account</th><th>Series</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Fetch example</h2>
+<pre>const sensors = await fetch("https://kody-w.github.io/static-telemetry/api/v1/sensors.json")
+  .then(r =&gt; r.json());
+const spindle = sensors.value.find(s =&gt; s.sensor_type === "spindle_vibration");
+const series = await fetch(`https://kody-w.github.io/static-telemetry/api/v1/${spindle.readings_url}`)
+  .then(r =&gt; r.json());
+console.log(spindle.account_name, series.points.length, series.points[0]);</pre>
+    <p class="disclaimer">Writes go through GitHub Issues titled <code>[TEL] ...</code> with a
+    fenced <code>telemetry-write/1.0</code> JSON command — see the repository
+    <a href="https://github.com/kody-w/static-telemetry#write-api">README</a>.</p>
+  </section>
+
+  <footer>
+    <p><a href="https://github.com/kody-w/static-telemetry">GitHub repository</a> &middot;
+    <a href="https://kody-w.github.io/RAR/">RAR agent store</a> &middot;
+    <a href="https://kody-w.github.io/static-dynamics-365/">Static Dynamics 365 tenant</a></p>
+    <p class="disclaimer">Independently authored simulator. All records are synthetic:
+    customer domains use <code>.example</code>, phone data uses reserved 555 numbers, and
+    values are deterministic functions of a fixed epoch. Generic industrial-telemetry JSON
+    shapes; not affiliated with, endorsed by, or claiming parity with any vendor.</p>
+  </footer>
+</main>
+<script>
+(async () => {
+  try {
+    const [sensors, alerts] = await Promise.all([
+      fetch("api/v1/sensors.json").then((r) => r.json()),
+      fetch("api/v1/alerts.json").then((r) => r.json()),
+    ]);
+    document.getElementById("sensor-count").textContent = sensors.count;
+    document.getElementById("alert-count").textContent = alerts.count;
+    document.getElementById("series-count").textContent =
+      sensors.count + " files";
+    const anomalyBody = document.querySelector("#anomaly-table tbody");
+    for (const alert of alerts.value) {
+      if (alert.source !== "seeded-anomaly") continue;
+      const row = document.createElement("tr");
+      const cells = [
+        alert.alert_code + " — " + alert.title,
+        alert.severity,
+        alert.account_name,
+        alert.crm_case || "—",
+        (alert.window_start || "") + " → " + (alert.window_end || ""),
+      ];
+      cells.forEach((text, i) => {
+        const td = document.createElement("td");
+        if (i === 1) {
+          const pill = document.createElement("span");
+          pill.className = "pill sev-" + text;
+          pill.textContent = text;
+          td.appendChild(pill);
+        } else {
+          td.textContent = text;
+        }
+        row.appendChild(td);
+      });
+      anomalyBody.appendChild(row);
+    }
+    const sensorBody = document.querySelector("#sensor-table tbody");
+    for (const s of sensors.value) {
+      const row = document.createElement("tr");
+      const link = document.createElement("a");
+      link.href = "api/v1/" + s.readings_url;
+      link.textContent = "readings";
+      const target = s.mount === "asset"
+        ? s.asset_name
+        : s.asset_name + " (" + s.site_label + ")";
+      [s.sensor_code, s.sensor_type, s.unit, target, s.account_name].forEach((text) => {
+        const td = document.createElement("td");
+        td.textContent = text;
+        row.appendChild(td);
+      });
+      const td = document.createElement("td");
+      td.appendChild(link);
+      row.appendChild(td);
+      sensorBody.appendChild(row);
+    }
+  } catch (error) {
+    document.getElementById("sensor-count").textContent = "load failed";
+  }
+})();
+</script>
+</body>
+</html>
