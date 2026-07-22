@@ -1,6 +1,11 @@
 {
   "epoch": "2026-01-15T12:00:00.000Z",
   "namespace": "c31aa270-3a4a-4232-b329-1a18c29595da",
+  "repository": {
+    "id": 1308256480,
+    "node_id": "R_kgDOTfpo4A",
+    "name": "kody-w/static-telemetry"
+  },
   "tenant": {
     "name": "Aster Lane Office Systems",
     "network": "Aster Lane Telemetry Network",
@@ -32,32 +37,33 @@
     ["23ccddd5-4641-55d1-9e10-a67d299be94b", "Prairie Wind Energy Cooperative", "Substation feeder seven", "Feeder breaker F-7", "CAS-260128"]
   ],
   "sensors": [
-    ["fuser_temperature", "asset", 0],
-    ["fuser_temperature", "asset", 1],
-    ["fuser_temperature", "asset", 2],
-    ["power_draw", "asset", 3],
-    ["battery_charge", "asset", 4],
-    ["power_draw", "asset", 5],
-    ["fuser_temperature", "asset", 6],
-    ["supply_level", "asset", 7],
-    ["battery_charge", "asset", 8],
-    ["supply_level", "asset", 9],
-    ["vibration", "asset", 10],
-    ["supply_level", "asset", 11],
-    ["supply_level", "asset", 12],
-    ["ambient_humidity", "asset", 13],
-    ["ambient_humidity", "asset", 14],
-    ["fuser_temperature", "asset", 15],
-    ["fuser_temperature", "asset", 16],
-    ["vibration", "asset", 17],
-    ["spindle_vibration", "site", 0],
-    ["case_temperature", "site", 1],
-    ["feeder_load", "site", 2]
+    ["TEL-0001", "fuser_temperature", "asset", 0],
+    ["TEL-0002", "fuser_temperature", "asset", 1],
+    ["TEL-0003", "fuser_temperature", "asset", 2],
+    ["TEL-0004", "power_draw", "asset", 3],
+    ["TEL-0005", "battery_charge", "asset", 4],
+    ["TEL-0006", "power_draw", "asset", 5],
+    ["TEL-0007", "fuser_temperature", "asset", 6],
+    ["TEL-0008", "supply_level", "asset", 7],
+    ["TEL-0009", "battery_charge", "asset", 8],
+    ["TEL-0010", "supply_level", "asset", 9],
+    ["TEL-0011", "vibration", "asset", 10],
+    ["TEL-0012", "supply_level", "asset", 11],
+    ["TEL-0013", "supply_level", "asset", 12],
+    ["TEL-0014", "ambient_humidity", "asset", 13],
+    ["TEL-0015", "ambient_humidity", "asset", 14],
+    ["TEL-0016", "fuser_temperature", "asset", 15],
+    ["TEL-0017", "fuser_temperature", "asset", 16],
+    ["TEL-0018", "vibration", "asset", 17],
+    ["TEL-0019", "spindle_vibration", "site", 0],
+    ["TEL-0020", "case_temperature", "site", 1],
+    ["TEL-0021", "feeder_load", "site", 2]
   ],
   "anomalies": [
-    [18, "vibration_spike", "critical", 7.5, 9.4, 420, 447, "active", "Spindle vibration spike on line three"],
-    [19, "temperature_excursion", "critical", 8.0, 8.6, 560, 583, "active", "Refrigeration temperature excursion on aisle four"],
-    [20, "load_fault", "warning", 95.0, 38.0, 230, 257, "active", "Feeder load fault window on substation feeder seven"]
+    ["ALT-260100", "TEL-0019", "vibration_spike", "critical", 7.5, 9.4, 420, 447, "active", "Spindle vibration spike on line three"],
+    ["ALT-260101", "TEL-0020", "temperature_excursion", "critical", 8.0, 8.6, 560, 583, "active", "Refrigeration temperature excursion on aisle four"],
+    ["ALT-260102", "TEL-0021", "load_fault", "warning", 95.0, 38.0, 230, 257, "active", "Feeder load fault window on substation feeder seven"]
   ],
-  "manual_alerts": []
+  "manual_alerts": [],
+  "write_receipts": []
 }

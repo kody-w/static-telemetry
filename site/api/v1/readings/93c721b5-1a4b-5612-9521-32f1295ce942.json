@@ -2696,6 +2696,7 @@
   ],
   "sensor_code": "TEL-0021",
   "sensor_id": "93c721b5-1a4b-5612-9521-32f1295ce942",
+  "sensor_key": "TEL-0021",
   "sensor_type": "feeder_load",
   "unit": "%"
 }

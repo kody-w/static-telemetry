@@ -2696,6 +2696,7 @@
   ],
   "sensor_code": "TEL-0010",
   "sensor_id": "cebf6993-2951-5f34-8c09-93d20f6be733",
+  "sensor_key": "TEL-0010",
   "sensor_type": "supply_level",
   "unit": "%"
 }

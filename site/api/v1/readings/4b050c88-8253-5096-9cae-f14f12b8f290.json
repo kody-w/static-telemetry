@@ -2696,6 +2696,7 @@
   ],
   "sensor_code": "TEL-0019",
   "sensor_id": "4b050c88-8253-5096-9cae-f14f12b8f290",
+  "sensor_key": "TEL-0019",
   "sensor_type": "spindle_vibration",
   "unit": "mm/s"
 }

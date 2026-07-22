@@ -2696,6 +2696,7 @@
   ],
   "sensor_code": "TEL-0011",
   "sensor_id": "c34ab63d-c5f7-59ab-b4e5-d70cbd2d4096",
+  "sensor_key": "TEL-0011",
   "sensor_type": "vibration",
   "unit": "mm/s"
 }

@@ -1,0 +1,418 @@
+{
+  "$schema": "https://kody-w.github.io/static-telemetry/static-simulator-registry-1.0.schema.json",
+  "bases": {
+    "api": "https://kody-w.github.io/static-telemetry/api/v1/",
+    "pages": "https://kody-w.github.io/static-telemetry/",
+    "raw": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/",
+    "repository": "https://github.com/kody-w/static-telemetry"
+  },
+  "contracts": [
+    {
+      "kind": "json-schema",
+      "name": "static-simulator-registry",
+      "path": "static-simulator-registry-1.0.schema.json",
+      "sha256": "d8ef5272aa0339ae33d51335bcd2cb7c2a9be21559e83308d5a478807455d1fa",
+      "version": "1.0"
+    },
+    {
+      "kind": "json-schema",
+      "name": "telemetry-write",
+      "path": "api/v1/schemas/write-command.json",
+      "sha256": "df943b4caa1bf68291a919fcb5efa009e74a6dbeb3f155e8303ad9dc20b50e1c",
+      "version": "1.0"
+    },
+    {
+      "kind": "json-schema",
+      "name": "telemetry-write-receipt",
+      "path": "api/v1/schemas/write-receipt.json",
+      "sha256": "71a9c407d8d48d76d90aa6054ea6f35926a7cfb0f0829ee302d26f5f4eba2e2e",
+      "version": "1.0"
+    },
+    {
+      "kind": "json-schema",
+      "name": "telemetry-write-rejection",
+      "path": "api/v1/schemas/write-rejection.json",
+      "sha256": "bd3c91aa03b6fab612193609ca425aa1dc64116d5d1515f2b90b0a639cd05d09",
+      "version": "1.0"
+    }
+  ],
+  "epoch": "2026-01-15T12:00:00.000Z",
+  "extensions": {
+    "cadence": {
+      "days": 7,
+      "intervalMinutes": 15,
+      "points": 672
+    },
+    "manualAlertCodeStart": "ALT-900001",
+    "readSchema": "static-telemetry-read/1.0",
+    "repositoryIdentity": {
+      "id": 1308256480,
+      "nodeId": "R_kgDOTfpo4A"
+    }
+  },
+  "files": [
+    {
+      "bytes": 2646,
+      "count": 3,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/alerts.json",
+      "path": "api/v1/alerts.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/alerts.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "4a76312994dae644dd91f3a5ab8a68f8b015b56b561457860de5cd7873b0d131",
+      "sourcePath": "site/api/v1/alerts.json"
+    },
+    {
+      "bytes": 46045,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/0706b352-6acb-5b61-a225-9f9fc39d2166.json",
+      "path": "api/v1/readings/0706b352-6acb-5b61-a225-9f9fc39d2166.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/0706b352-6acb-5b61-a225-9f9fc39d2166.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "494e8a66f86c9fbc5ac2f996bf1511cf4e92d8fff1f423e3c9cc0d9cda4547a9",
+      "sourcePath": "site/api/v1/readings/0706b352-6acb-5b61-a225-9f9fc39d2166.json"
+    },
+    {
+      "bytes": 47389,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/0b504027-5015-52e2-93a8-41f8e7861e66.json",
+      "path": "api/v1/readings/0b504027-5015-52e2-93a8-41f8e7861e66.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/0b504027-5015-52e2-93a8-41f8e7861e66.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "a4e88e6e6187547b9a50cb26456109e2c2458594369b5f82d54e4d98ca2aa137",
+      "sourcePath": "site/api/v1/readings/0b504027-5015-52e2-93a8-41f8e7861e66.json"
+    },
+    {
+      "bytes": 47390,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/14bf2757-6969-5fa6-bf92-9960fbafbefa.json",
+      "path": "api/v1/readings/14bf2757-6969-5fa6-bf92-9960fbafbefa.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/14bf2757-6969-5fa6-bf92-9960fbafbefa.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "388150d82465a21d711678a13ef1c1b56f8d2adee277b115c0e918607d1ad2b0",
+      "sourcePath": "site/api/v1/readings/14bf2757-6969-5fa6-bf92-9960fbafbefa.json"
+    },
+    {
+      "bytes": 46722,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/1dcae0d7-5aa2-506e-b2d0-f58f8cd6a8c1.json",
+      "path": "api/v1/readings/1dcae0d7-5aa2-506e-b2d0-f58f8cd6a8c1.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/1dcae0d7-5aa2-506e-b2d0-f58f8cd6a8c1.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "0c3b91757f7228300b16db78e40b60ea0e5a1c5e516d8a711000c8749c367697",
+      "sourcePath": "site/api/v1/readings/1dcae0d7-5aa2-506e-b2d0-f58f8cd6a8c1.json"
+    },
+    {
+      "bytes": 46717,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/32856cd2-9f0e-5353-b766-8848866c50c2.json",
+      "path": "api/v1/readings/32856cd2-9f0e-5353-b766-8848866c50c2.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/32856cd2-9f0e-5353-b766-8848866c50c2.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "49dcf7df49a3ee0654684d969b9e19412ed988186d5090b70edcc1c1b1872246",
+      "sourcePath": "site/api/v1/readings/32856cd2-9f0e-5353-b766-8848866c50c2.json"
+    },
+    {
+      "bytes": 46718,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/39f6aa71-20aa-58f0-9e3e-b7bd248ef57a.json",
+      "path": "api/v1/readings/39f6aa71-20aa-58f0-9e3e-b7bd248ef57a.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/39f6aa71-20aa-58f0-9e3e-b7bd248ef57a.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "cad98c6bb7d6361ee7143015b1459191497c483d02a13563474bd89ecede3ed8",
+      "sourcePath": "site/api/v1/readings/39f6aa71-20aa-58f0-9e3e-b7bd248ef57a.json"
+    },
+    {
+      "bytes": 47422,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/46f3fc24-6d6d-5d40-897c-8852dcbfcebc.json",
+      "path": "api/v1/readings/46f3fc24-6d6d-5d40-897c-8852dcbfcebc.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/46f3fc24-6d6d-5d40-897c-8852dcbfcebc.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "5a8a32437838c2f485d6c506aa5ec5c623fb632ca6a100ea25f6d68ac0e62fb2",
+      "sourcePath": "site/api/v1/readings/46f3fc24-6d6d-5d40-897c-8852dcbfcebc.json"
+    },
+    {
+      "bytes": 46004,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/4b050c88-8253-5096-9cae-f14f12b8f290.json",
+      "path": "api/v1/readings/4b050c88-8253-5096-9cae-f14f12b8f290.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/4b050c88-8253-5096-9cae-f14f12b8f290.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "fe28c8a88328d13cc82b4bbd4d5475c936fa03f5e772dbc6dd45237f22ae04c7",
+      "sourcePath": "site/api/v1/readings/4b050c88-8253-5096-9cae-f14f12b8f290.json"
+    },
+    {
+      "bytes": 46719,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/6526843d-eb7a-5931-bb3b-ddbc9c4b305e.json",
+      "path": "api/v1/readings/6526843d-eb7a-5931-bb3b-ddbc9c4b305e.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/6526843d-eb7a-5931-bb3b-ddbc9c4b305e.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "d2a12bc83e3a12368affe6a7fc9b964a659a16455938e6e3a87378761b351d8c",
+      "sourcePath": "site/api/v1/readings/6526843d-eb7a-5931-bb3b-ddbc9c4b305e.json"
+    },
+    {
+      "bytes": 46735,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/6cc50659-225e-5458-8877-f8f5ab192866.json",
+      "path": "api/v1/readings/6cc50659-225e-5458-8877-f8f5ab192866.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/6cc50659-225e-5458-8877-f8f5ab192866.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "6cf76b5ae742dbdddd20b3369d94a43eed8e5fef4f3e2efcb853d8b776068266",
+      "sourcePath": "site/api/v1/readings/6cc50659-225e-5458-8877-f8f5ab192866.json"
+    },
+    {
+      "bytes": 46706,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/6de00eec-da0f-5ea4-ad27-ae6b8c6ff92c.json",
+      "path": "api/v1/readings/6de00eec-da0f-5ea4-ad27-ae6b8c6ff92c.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/6de00eec-da0f-5ea4-ad27-ae6b8c6ff92c.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "3894b3382a25e5704e89bb1f18dd748bec2a7512e653704c82cda8863a7f2050",
+      "sourcePath": "site/api/v1/readings/6de00eec-da0f-5ea4-ad27-ae6b8c6ff92c.json"
+    },
+    {
+      "bytes": 46010,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/8c287dbb-0c2f-5d51-961f-97431f9a4fdc.json",
+      "path": "api/v1/readings/8c287dbb-0c2f-5d51-961f-97431f9a4fdc.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/8c287dbb-0c2f-5d51-961f-97431f9a4fdc.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "ba23fcca73bdbdb417774bc24ceb8ed33f9622dda7320adbddb7cc68ea0efbb9",
+      "sourcePath": "site/api/v1/readings/8c287dbb-0c2f-5d51-961f-97431f9a4fdc.json"
+    },
+    {
+      "bytes": 46684,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/93c721b5-1a4b-5612-9521-32f1295ce942.json",
+      "path": "api/v1/readings/93c721b5-1a4b-5612-9521-32f1295ce942.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/93c721b5-1a4b-5612-9521-32f1295ce942.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "de401e20284365ab1f763a2c34652263f108880c8905a53491fbd45771ed67bf",
+      "sourcePath": "site/api/v1/readings/93c721b5-1a4b-5612-9521-32f1295ce942.json"
+    },
+    {
+      "bytes": 47411,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/9b2b50ab-8d79-5b38-bd7d-d57a7a7eb0ca.json",
+      "path": "api/v1/readings/9b2b50ab-8d79-5b38-bd7d-d57a7a7eb0ca.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/9b2b50ab-8d79-5b38-bd7d-d57a7a7eb0ca.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "dec559e15b421c6dd71744b76666836b2fee8cc1c9849cacb0f5f2b56560ea9e",
+      "sourcePath": "site/api/v1/readings/9b2b50ab-8d79-5b38-bd7d-d57a7a7eb0ca.json"
+    },
+    {
+      "bytes": 46721,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/a14efd94-a24f-59f8-bbf3-e12cbdf58ebc.json",
+      "path": "api/v1/readings/a14efd94-a24f-59f8-bbf3-e12cbdf58ebc.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/a14efd94-a24f-59f8-bbf3-e12cbdf58ebc.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "29002cebbb2bb8e2306dc79de3e396b7613cacbf46634f58fbd56cccb0ada049",
+      "sourcePath": "site/api/v1/readings/a14efd94-a24f-59f8-bbf3-e12cbdf58ebc.json"
+    },
+    {
+      "bytes": 46719,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/ac737a9a-0073-5641-961e-1ed607c84295.json",
+      "path": "api/v1/readings/ac737a9a-0073-5641-961e-1ed607c84295.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/ac737a9a-0073-5641-961e-1ed607c84295.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "dca92829718499cd0a37483aa15ba356cc289978308a624e4479f4e5e4027f2c",
+      "sourcePath": "site/api/v1/readings/ac737a9a-0073-5641-961e-1ed607c84295.json"
+    },
+    {
+      "bytes": 46727,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/b459d855-4dfe-565d-bf0a-f488f7552287.json",
+      "path": "api/v1/readings/b459d855-4dfe-565d-bf0a-f488f7552287.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/b459d855-4dfe-565d-bf0a-f488f7552287.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "20dbd0b150b36d9c0a8b3cecf251ffbb2dfbc9ea922c42cf29e006fb1021e29a",
+      "sourcePath": "site/api/v1/readings/b459d855-4dfe-565d-bf0a-f488f7552287.json"
+    },
+    {
+      "bytes": 47389,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/bc79c2e0-d649-56f2-918b-8458fac32de9.json",
+      "path": "api/v1/readings/bc79c2e0-d649-56f2-918b-8458fac32de9.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/bc79c2e0-d649-56f2-918b-8458fac32de9.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "38218dedd209a9803c7e411f9dd3c506bb3d3eb45c688e48c4c3bbc284877f9d",
+      "sourcePath": "site/api/v1/readings/bc79c2e0-d649-56f2-918b-8458fac32de9.json"
+    },
+    {
+      "bytes": 47406,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/bf005fba-4623-5bf4-8217-d5a0419f439c.json",
+      "path": "api/v1/readings/bf005fba-4623-5bf4-8217-d5a0419f439c.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/bf005fba-4623-5bf4-8217-d5a0419f439c.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "81dbbb40853d9ae488185b5bc6c840592c8f138a9934e745ffdffe8c18f5128b",
+      "sourcePath": "site/api/v1/readings/bf005fba-4623-5bf4-8217-d5a0419f439c.json"
+    },
+    {
+      "bytes": 46043,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/c34ab63d-c5f7-59ab-b4e5-d70cbd2d4096.json",
+      "path": "api/v1/readings/c34ab63d-c5f7-59ab-b4e5-d70cbd2d4096.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/c34ab63d-c5f7-59ab-b4e5-d70cbd2d4096.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "7f998dc008996450ad78a1d5c096a743d2a5bcb822a93afe7056b17d0363d3ea",
+      "sourcePath": "site/api/v1/readings/c34ab63d-c5f7-59ab-b4e5-d70cbd2d4096.json"
+    },
+    {
+      "bytes": 46713,
+      "count": 672,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/readings/cebf6993-2951-5f34-8c09-93d20f6be733.json",
+      "path": "api/v1/readings/cebf6993-2951-5f34-8c09-93d20f6be733.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/readings/cebf6993-2951-5f34-8c09-93d20f6be733.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "f7a9dee3f8cc5c197acb0eca66a60d0737364112e49d762176720fcbd9952a52",
+      "sourcePath": "site/api/v1/readings/cebf6993-2951-5f34-8c09-93d20f6be733.json"
+    },
+    {
+      "bytes": 3101,
+      "count": 1,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/schemas/write-command.json",
+      "path": "api/v1/schemas/write-command.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/schemas/write-command.json",
+      "semanticMediaType": "application/schema+json; charset=utf-8",
+      "sha256": "df943b4caa1bf68291a919fcb5efa009e74a6dbeb3f155e8303ad9dc20b50e1c",
+      "sourcePath": "site/api/v1/schemas/write-command.json"
+    },
+    {
+      "bytes": 4207,
+      "count": 1,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/schemas/write-receipt.json",
+      "path": "api/v1/schemas/write-receipt.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/schemas/write-receipt.json",
+      "semanticMediaType": "application/schema+json; charset=utf-8",
+      "sha256": "71a9c407d8d48d76d90aa6054ea6f35926a7cfb0f0829ee302d26f5f4eba2e2e",
+      "sourcePath": "site/api/v1/schemas/write-receipt.json"
+    },
+    {
+      "bytes": 1317,
+      "count": 1,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/schemas/write-rejection.json",
+      "path": "api/v1/schemas/write-rejection.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/schemas/write-rejection.json",
+      "semanticMediaType": "application/schema+json; charset=utf-8",
+      "sha256": "bd3c91aa03b6fab612193609ca425aa1dc64116d5d1515f2b90b0a639cd05d09",
+      "sourcePath": "site/api/v1/schemas/write-rejection.json"
+    },
+    {
+      "bytes": 16466,
+      "count": 21,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/api/v1/sensors.json",
+      "path": "api/v1/sensors.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/site/api/v1/sensors.json",
+      "semanticMediaType": "application/json; charset=utf-8",
+      "sha256": "6506546775a133f81272345f4876c90d82f2e5c533b0d1c9dfd90bc20c6d0701",
+      "sourcePath": "site/api/v1/sensors.json"
+    },
+    {
+      "bytes": 6420,
+      "count": 1,
+      "pagesMediaType": "application/json; charset=utf-8",
+      "pagesUrl": "https://kody-w.github.io/static-telemetry/static-simulator-registry-1.0.schema.json",
+      "path": "static-simulator-registry-1.0.schema.json",
+      "rawMediaType": "text/plain; charset=utf-8",
+      "rawUrl": "https://raw.githubusercontent.com/kody-w/static-telemetry/main/static-simulator-registry-1.0.schema.json",
+      "semanticMediaType": "application/schema+json; charset=utf-8",
+      "sha256": "d8ef5272aa0339ae33d51335bcd2cb7c2a9be21559e83308d5a478807455d1fa",
+      "sourcePath": "static-simulator-registry-1.0.schema.json"
+    }
+  ],
+  "joins": [
+    {
+      "cardinality": "many-to-one",
+      "description": "Asset-mounted sensors join to synthetic customer assets.",
+      "name": "dynamics365-customer-asset",
+      "sourceCollection": "api/v1/sensors.json",
+      "sourceField": "asset_id",
+      "targetCollection": "api/data/v9.2/msdyn_customerassets.json",
+      "targetField": "msdyn_customerassetid",
+      "targetRepository": "kody-w/static-dynamics-365",
+      "targetUrl": "https://kody-w.github.io/static-dynamics-365/api/data/v9.2/msdyn_customerassets.json"
+    },
+    {
+      "cardinality": "many-to-one",
+      "description": "All sensors join to synthetic Dynamics 365 accounts.",
+      "name": "dynamics365-account",
+      "sourceCollection": "api/v1/sensors.json",
+      "sourceField": "account_id",
+      "targetCollection": "api/data/v9.2/accounts.json",
+      "targetField": "accountid",
+      "targetRepository": "kody-w/static-dynamics-365",
+      "targetUrl": "https://kody-w.github.io/static-dynamics-365/api/data/v9.2/accounts.json"
+    }
+  ],
+  "license": {
+    "path": "LICENSE",
+    "spdx": "MIT"
+  },
+  "mediaTypes": {
+    "pagesJson": "application/json; charset=utf-8",
+    "rawJson": "text/plain; charset=utf-8",
+    "semanticJson": "application/json; charset=utf-8",
+    "semanticSchema": "application/schema+json; charset=utf-8"
+  },
+  "name": "Static Telemetry",
+  "profile": "static-telemetry/1.0",
+  "revision": "sha256:e00e18f041634c8a78e1b09a64fdcd56876002382e91f1ffc7c9951cf69af742",
+  "schema": "static-simulator-registry/1.0",
+  "synthetic": true
+}

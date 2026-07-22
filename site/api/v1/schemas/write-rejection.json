@@ -1,0 +1,62 @@
+{
+  "$id": "https://kody-w.github.io/static-telemetry/api/v1/schemas/write-rejection.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "command_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "error": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "type": "string"
+        },
+        "details": {
+          "type": "object"
+        },
+        "message": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "issue_node_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_+=/\\-]+$",
+      "type": "string"
+    },
+    "issue_number": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "ok": {
+      "const": false
+    },
+    "repository_id": {
+      "const": 1308256480
+    },
+    "repository_node_id": {
+      "const": "R_kgDOTfpo4A"
+    },
+    "schema": {
+      "const": "telemetry-write-rejection/1.0"
+    }
+  },
+  "required": [
+    "schema",
+    "ok",
+    "error"
+  ],
+  "title": "Static Telemetry write rejection",
+  "type": "object"
+}

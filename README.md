@@ -7,15 +7,15 @@ the shared **Aster Lane Office Systems** fictional world. It publishes a sensor 
 alert feed, and seven days of 15-minute time series per sensor as read-only JSON on GitHub
 Pages — plus a GitHub-Issues Write API for manual alert observations.
 
-Every sensor carries real join keys into the live
-[Static Dynamics 365](https://kody-w.github.io/static-dynamics-365/) tenant:
+Every sensor carries stable synthetic join keys matching the companion
+[Static Dynamics 365](https://kody-w.github.io/static-dynamics-365/) fixture:
 
-- **Asset-mounted sensors** (18) reuse the actual `msdyn_customerassetid` and asset name from
-  that tenant's `msdyn_customerassets.json`, so an agent can join
+- **Asset-mounted sensors** (18) reuse the fixture's `msdyn_customerassetid` and asset name
+  from `msdyn_customerassets.json`, so an agent can join
   telemetry ↔ CRM customer asset ↔ work order.
 - **Site sensors** (3) monitor equipment at accounts that have no registered customer asset in
-  the CRM (industrial gear outside the office-equipment registry). They join by the real
-  `accountid` plus the CRM case ticket (`crm_case`) their story belongs to.
+  the CRM fixture (industrial gear outside the office-equipment registry). They join by the
+  matching `accountid` plus the CRM case ticket (`crm_case`) their story belongs to.
 
 **Live API:** https://kody-w.github.io/static-telemetry/
 
@@ -35,7 +35,17 @@ Open <http://localhost:8000/>. To regenerate committed fixtures after editing
 The build uses Python's standard library, a fixed UTC epoch, UUIDv5 identifiers, canonical
 sorted JSON, and no wall clock or randomness. Every reading value is a pure function of
 sin/cos daily and weekly waves plus a SHA-256 jitter keyed on `(sensor_id, point index)`,
-so two builds are byte-identical — CI fails on any drift.
+so two builds are byte-identical — CI fails on any drift. Sensor and alert identity derives
+from immutable authored keys rather than list position, and tests prove reorder/insertion
+stability. Cadence is pinned to exactly 15 minutes, 672 points, and seven days.
+
+[`registry.json`](registry.json) is the machine-readable root contract. The identical hosted
+copy conforms to the closed shared
+[`static-simulator-registry-1.0.schema.json`](static-simulator-registry-1.0.schema.json)
+with profile `static-telemetry/1.0`. It distinguishes semantic media types from actual Pages
+(`application/json; charset=utf-8`) and raw GitHub (`text/plain; charset=utf-8`) responses,
+using `application/schema+json; charset=utf-8` for schema semantics. It inventories every
+schema/contract except the two registry copies.
 
 ## Fixture example
 
@@ -55,8 +65,8 @@ const series = await fetch(`https://kody-w.github.io/static-telemetry/api/v1/${s
 ## Seeded anomaly windows
 
 Three deterministic anomaly windows are baked into the series and surfaced as alerts in
-`api/v1/alerts.json`. Each matches a real case in the Static Dynamics 365 tenant, so the same
-story is visible from both APIs:
+`api/v1/alerts.json`. Each matches a case in the companion Static Dynamics 365 fixture, so
+the same synthetic story is visible from both APIs:
 
 | Alert | Sensor | Story | CRM case | Window (UTC) |
 | --- | --- | --- | --- | --- |
@@ -70,10 +80,26 @@ this: baseline max below threshold, in-window peak above it.
 
 ## Write API
 
-Writes are GitHub Issues. Open an issue titled `[TEL] ...` whose body contains a fenced
-` ```json ` command with schema `telemetry-write/1.0`. The workflow validates the command,
-mutates `data/source.json`, rebuilds deterministically, runs the test gate, commits, and
-redeploys Pages — the write is globally readable in about a minute.
+Writes are public GitHub Issues and require a GitHub account. Open an issue titled `[TEL] ...`
+whose body contains exactly one line equal to ` ```json ` and one later line equal to
+` ``` `, with no whitespace or other fence lines. Opening or editing an issue never executes
+it. A repository
+collaborator with write, maintain, or admin access must apply the exact `write-approved`
+label; the workflow independently verifies that labeling actor before processing.
+
+**Privacy and licensing warning:** issue titles, bodies, command values, receipts, and
+rejections are public and retained by GitHub. Submit synthetic operational data only—never
+personal data, credentials, secrets, confidential information, or production identifiers.
+An accepted observation is committed to this public repository and distributed under its
+[MIT License](LICENSE).
+
+After approval, the workflow refreshes `main`, validates and records the canonical command,
+rebuilds deterministically, runs the test gate, verifies the exact pushed commit, and waits
+for Pages deployment. Publication typically takes 1–5 minutes; CDN or client caches can take
+longer. The receipt includes a cache-busted `alerts.json?receipt=...` URL. Replaying the same
+immutable repository/issue node identity and canonical command returns the persisted receipt
+without creating another alert. Replay validation also checks the ledger's final status
+against the current source alert.
 
 Create a manual alert observation:
 
@@ -92,7 +118,7 @@ Create a manual alert observation:
 }
 ```
 
-Acknowledge or close any alert:
+Acknowledge or close an active alert:
 
 ```json
 {
@@ -103,20 +129,28 @@ Acknowledge or close any alert:
 }
 ```
 
-v1 scope: `create alerts` and `update alerts` (status only). Everything else is rejected
-with a clear error. Sensors and their series are authored truth and change only by pull
-request. See [API.md](API.md) for the full endpoint and command reference.
+v1 scope: `create alerts` and `update alerts` (status only). Status moves forward only:
+`active → acknowledged → closed` or `active → closed`; closed alerts are terminal. Everything
+else is rejected with a structured error. Sensors and their series are authored truth and
+change only by pull request. Manual observations use an independent `ALT-900001` code range,
+so seeded anomaly insertion cannot renumber them. Notes with leading/trailing whitespace are
+rejected. See [API.md](API.md) for the full endpoint, approval, schema, receipt, and rejection
+reference.
 
 ## Repository layout
 
 ```text
 .github/workflows/       CI, Pages deployment, Issues Write API
-data/source.json         compact authored truth (assets, sites, sensors, anomalies)
+data/source.json         compact authored truth plus persistent write-receipt ledger
 site/                    deployable root — index.html plus generated api/v1/ JSON
 site/api/v1/             sensors.json, alerts.json, readings/<sensor_id>.json
+site/api/v1/schemas/     write command, receipt, and rejection JSON Schemas
+static-simulator-registry-1.0.schema.json
+                         shared closed registry schema (identical site copy)
 scripts/                 Write API issue processor
 tests/                   stdlib unittest suite
 build.py                 standard-library deterministic generator
+registry.json            generated machine-readable distribution registry
 API.md                   endpoint and write-command reference
 ```
 

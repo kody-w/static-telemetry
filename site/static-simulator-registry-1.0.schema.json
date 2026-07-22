@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "format": "uri-reference",
+      "type": "string"
+    },
+    "bases": {
+      "additionalProperties": false,
+      "properties": {
+        "api": {
+          "format": "uri",
+          "type": "string"
+        },
+        "pages": {
+          "format": "uri",
+          "type": "string"
+        },
+        "raw": {
+          "format": "uri",
+          "type": "string"
+        },
+        "repository": {
+          "format": "uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "repository",
+        "pages",
+        "raw",
+        "api"
+      ],
+      "type": "object"
+    },
+    "contracts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "path": {
+            "minLength": 1,
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "version": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "kind",
+          "path",
+          "sha256"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "epoch": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "extensions": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "files": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "bytes": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "count": {
+            "oneOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pagesMediaType": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "pagesUrl": {
+            "format": "uri",
+            "type": "string"
+          },
+          "path": {
+            "minLength": 1,
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$",
+            "type": "string"
+          },
+          "rawMediaType": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "rawUrl": {
+            "format": "uri",
+            "type": "string"
+          },
+          "semanticMediaType": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "sourcePath": {
+            "minLength": 1,
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "sourcePath",
+          "bytes",
+          "count",
+          "sha256",
+          "semanticMediaType",
+          "pagesMediaType",
+          "rawMediaType",
+          "pagesUrl",
+          "rawUrl"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "joins": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "cardinality": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "description": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "sourceCollection": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "sourceField": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "targetCollection": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "targetField": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "targetRepository": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "targetUrl": {
+            "format": "uri",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "sourceCollection",
+          "sourceField",
+          "targetRepository",
+          "targetCollection",
+          "targetField",
+          "targetUrl",
+          "cardinality",
+          "description"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "license": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$",
+          "type": "string"
+        },
+        "spdx": {
+          "const": "MIT"
+        }
+      },
+      "required": [
+        "spdx",
+        "path"
+      ],
+      "type": "object"
+    },
+    "mediaTypes": {
+      "additionalProperties": false,
+      "properties": {
+        "pagesJson": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "rawJson": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "semanticJson": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "semanticSchema": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "semanticJson",
+        "pagesJson",
+        "rawJson",
+        "semanticSchema"
+      ],
+      "type": "object"
+    },
+    "name": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "profile": {
+      "pattern": "^static-[a-z0-9-]+/1\\.0$",
+      "type": "string"
+    },
+    "revision": {
+      "oneOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "minLength": 1,
+          "type": "string"
+        }
+      ]
+    },
+    "schema": {
+      "const": "static-simulator-registry/1.0"
+    },
+    "synthetic": {
+      "const": true
+    }
+  },
+  "required": [
+    "$schema",
+    "schema",
+    "profile",
+    "name",
+    "revision",
+    "epoch",
+    "synthetic",
+    "license",
+    "bases",
+    "mediaTypes",
+    "files",
+    "contracts",
+    "joins",
+    "extensions"
+  ],
+  "title": "Static simulator registry 1.0",
+  "type": "object"
+}

@@ -2696,6 +2696,7 @@
   ],
   "sensor_code": "TEL-0004",
   "sensor_id": "b459d855-4dfe-565d-bf0a-f488f7552287",
+  "sensor_key": "TEL-0004",
   "sensor_type": "power_draw",
   "unit": "W"
 }

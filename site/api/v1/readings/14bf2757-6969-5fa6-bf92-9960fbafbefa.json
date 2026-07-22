@@ -2696,6 +2696,7 @@
   ],
   "sensor_code": "TEL-0007",
   "sensor_id": "14bf2757-6969-5fa6-bf92-9960fbafbefa",
+  "sensor_key": "TEL-0007",
   "sensor_type": "fuser_temperature",
   "unit": "C"
 }

@@ -27,8 +27,11 @@
   th, td { text-align: left; padding: .38rem .5rem; border-bottom: 1px solid var(--border); }
   th { color: var(--muted); font-weight: 600; }
   tr:last-child td { border-bottom: none; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  a { color: var(--accent); text-decoration: underline;
+    text-underline-offset: .18em; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px;
+    border-radius: 2px; }
   code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   pre { background: #0a0d12; border: 1px solid var(--border); border-radius: 6px;
     padding: .9rem 1rem; overflow-x: auto; font-size: .84rem; }
@@ -39,6 +42,7 @@
   .count { color: var(--good); font-variant-numeric: tabular-nums; }
   footer { color: var(--muted); font-size: .85rem; margin-top: 2rem; }
   .disclaimer { color: var(--muted); font-size: .85rem; }
+  .status { color: var(--muted); }
   .scroll { overflow-x: auto; }
 </style>
 </head>
@@ -54,9 +58,9 @@
   </header>
   <p class="sub">A deterministic, zero-dependency industrial sensor telemetry API served as
   static JSON — sensors, alerts, and seven days of 15-minute time series per sensor.
-  Every sensor joins to a real record in the
+  Every sensor uses stable synthetic join keys matching the
   <a href="https://kody-w.github.io/static-dynamics-365/">Static Dynamics 365</a> tenant
-  (Aster Lane Office Systems) by customer asset id or account id, so agents can walk
+  fixture (Aster Lane Office Systems) by customer asset id or account id, so agents can walk
   telemetry &rarr; CRM asset &rarr; work order across both static APIs.</p>
 
   <section>
@@ -67,17 +71,17 @@
       <tbody>
         <tr>
           <td><a href="api/v1/sensors.json">api/v1/sensors.json</a></td>
-          <td class="count" id="sensor-count">…</td>
+          <td class="count" id="sensor-count">see JSON</td>
           <td>Sensor registry — type, unit, CRM asset/account join keys, readings URL</td>
         </tr>
         <tr>
           <td><a href="api/v1/alerts.json">api/v1/alerts.json</a></td>
-          <td class="count" id="alert-count">…</td>
+          <td class="count" id="alert-count">see JSON</td>
           <td>Alert feed — seeded anomaly windows plus manual observations from the Write API</td>
         </tr>
         <tr>
           <td><code>api/v1/readings/&lt;sensor_id&gt;.json</code></td>
-          <td class="count" id="series-count">…</td>
+          <td class="count" id="series-count">see registry</td>
           <td>Per-sensor time series — 672 points at 15-minute intervals (7 days)</td>
         </tr>
       </tbody>
@@ -86,10 +90,26 @@
   </section>
 
   <section>
+    <h2>Machine-readable contract</h2>
+    <p>The versioned <a href="registry.json">registry.json</a> uses the closed
+    <a href="static-simulator-registry-1.0.schema.json">shared registry schema</a>. It
+    publishes hashes, contracts, joins, and truthful semantic versus actual response media
+    types: Pages JSON is <code>application/json; charset=utf-8</code>, while raw GitHub is
+    <code>text/plain; charset=utf-8</code>; schema semantics use
+    <code>application/schema+json; charset=utf-8</code>. See the
+    <a href="https://github.com/kody-w/static-telemetry/blob/main/API.md">API reference</a>
+    for field and workflow details.</p>
+    <p><a href="api/v1/schemas/write-command.json">Command schema</a> &middot;
+    <a href="api/v1/schemas/write-receipt.json">Receipt schema</a> &middot;
+    <a href="api/v1/schemas/write-rejection.json">Rejection schema</a></p>
+  </section>
+
+  <section>
     <h2>Seeded anomaly windows</h2>
     <div class="scroll"><table id="anomaly-table">
       <thead><tr><th>Alert</th><th>Severity</th><th>Account</th><th>CRM case</th><th>Window (UTC)</th></tr></thead>
-      <tbody></tbody>
+      <tbody><tr class="fallback-row"><td colspan="5">Preview unavailable.
+      Open <a href="api/v1/alerts.json">alerts.json</a> directly.</td></tr></tbody>
     </table></div>
   </section>
 
@@ -97,9 +117,22 @@
     <h2>Sensors</h2>
     <div class="scroll"><table id="sensor-table">
       <thead><tr><th>Code</th><th>Type</th><th>Unit</th><th>Asset / site</th><th>Account</th><th>Series</th></tr></thead>
-      <tbody></tbody>
+      <tbody><tr class="fallback-row"><td colspan="6">Preview unavailable.
+      Open <a href="api/v1/sensors.json">sensors.json</a> directly.</td></tr></tbody>
     </table></div>
   </section>
+
+  <p class="status" id="load-status" role="status">Interactive previews require JavaScript;
+  direct links remain available.</p>
+  <noscript>
+    <section>
+      <h2>JavaScript-free access</h2>
+      <p>Interactive previews require JavaScript, but every contract remains directly
+      available: <a href="registry.json">registry</a>,
+      <a href="api/v1/sensors.json">sensors</a>, and
+      <a href="api/v1/alerts.json">alerts</a>.</p>
+    </section>
+  </noscript>
 
   <section>
     <h2>Fetch example</h2>
@@ -109,13 +142,18 @@ const spindle = sensors.value.find(s =&gt; s.sensor_type === "spindle_vibration"
 const series = await fetch(`https://kody-w.github.io/static-telemetry/api/v1/${spindle.readings_url}`)
   .then(r =&gt; r.json());
 console.log(spindle.account_name, series.points.length, series.points[0]);</pre>
-    <p class="disclaimer">Writes go through GitHub Issues titled <code>[TEL] ...</code> with a
-    fenced <code>telemetry-write/1.0</code> JSON command — see the repository
-    <a href="https://github.com/kody-w/static-telemetry#write-api">README</a>.</p>
+    <p class="disclaimer">Writes use public GitHub Issues and require GitHub authentication.
+    Opening an issue does not execute it: a write/maintain/admin collaborator must apply
+    <code>write-approved</code>. Submit synthetic data only—never personal data, production
+    identifiers, secrets, credentials, or confidential information. Accepted content is
+    public under the MIT License. Publication typically takes 1–5 minutes plus possible cache
+    delay; receipts include a cache-busted read URL. See the
+    <a href="https://github.com/kody-w/static-telemetry#write-api">Write API guide</a>.</p>
   </section>
 
   <footer>
     <p><a href="https://github.com/kody-w/static-telemetry">GitHub repository</a> &middot;
+    <a href="https://github.com/kody-w/static-telemetry/blob/main/API.md">API reference</a> &middot;
     <a href="https://kody-w.github.io/RAR/">RAR agent store</a> &middot;
     <a href="https://kody-w.github.io/static-dynamics-365/">Static Dynamics 365 tenant</a></p>
     <p class="disclaimer">Independently authored simulator. All records are synthetic:
@@ -126,6 +164,22 @@ console.log(spindle.account_name, series.points.length, series.points[0]);</pre>
 </main>
 <script>
 (async () => {
+  const anomalyBody = document.querySelector("#anomaly-table tbody");
+  const sensorBody = document.querySelector("#sensor-table tbody");
+  const status = document.getElementById("load-status");
+  status.textContent = "Loading JSON previews…";
+  const fallback = (body, columns, message, href, label) => {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    const link = document.createElement("a");
+    cell.colSpan = columns;
+    cell.appendChild(document.createTextNode(message + " "));
+    link.href = href;
+    link.textContent = label;
+    cell.appendChild(link);
+    row.appendChild(cell);
+    body.replaceChildren(row);
+  };
   try {
     const [sensors, alerts] = await Promise.all([
       fetch("api/v1/sensors.json").then((r) => r.json()),
@@ -135,7 +189,7 @@ console.log(spindle.account_name, series.points.length, series.points[0]);</pre>
     document.getElementById("alert-count").textContent = alerts.count;
     document.getElementById("series-count").textContent =
       sensors.count + " files";
-    const anomalyBody = document.querySelector("#anomaly-table tbody");
+    anomalyBody.replaceChildren();
     for (const alert of alerts.value) {
       if (alert.source !== "seeded-anomaly") continue;
       const row = document.createElement("tr");
@@ -160,7 +214,7 @@ console.log(spindle.account_name, series.points.length, series.points[0]);</pre>
       });
       anomalyBody.appendChild(row);
     }
-    const sensorBody = document.querySelector("#sensor-table tbody");
+    sensorBody.replaceChildren();
     for (const s of sensors.value) {
       const row = document.createElement("tr");
       const link = document.createElement("a");
@@ -179,8 +233,14 @@ console.log(spindle.account_name, series.points.length, series.points[0]);</pre>
       row.appendChild(td);
       sensorBody.appendChild(row);
     }
+    status.textContent = "JSON previews loaded.";
   } catch (error) {
     document.getElementById("sensor-count").textContent = "load failed";
+    document.getElementById("alert-count").textContent = "load failed";
+    document.getElementById("series-count").textContent = "load failed";
+    fallback(anomalyBody, 5, "Alert preview failed.", "api/v1/alerts.json", "Open alerts.json.");
+    fallback(sensorBody, 6, "Sensor preview failed.", "api/v1/sensors.json", "Open sensors.json.");
+    status.textContent = "JSON previews failed to load; direct links remain available.";
   }
 })();
 </script>

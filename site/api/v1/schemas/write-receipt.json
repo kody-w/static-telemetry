@@ -1,0 +1,210 @@
+{
+  "$defs": {
+    "createResult": {
+      "additionalProperties": false,
+      "properties": {
+        "alert_code": {
+          "pattern": "^ALT-[0-9]{6}$",
+          "type": "string"
+        },
+        "alert_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+          "type": "string"
+        },
+        "alert_key": {
+          "pattern": "^ALT-[0-9]{6}$",
+          "type": "string"
+        },
+        "sensor_code": {
+          "pattern": "^TEL-[0-9]{4}$",
+          "type": "string"
+        },
+        "sensor_key": {
+          "pattern": "^TEL-[0-9]{4}$",
+          "type": "string"
+        },
+        "status": {
+          "const": "active"
+        }
+      },
+      "required": [
+        "alert_key",
+        "alert_code",
+        "alert_id",
+        "sensor_key",
+        "sensor_code",
+        "status"
+      ],
+      "type": "object"
+    },
+    "updateResult": {
+      "additionalProperties": false,
+      "properties": {
+        "alert_code": {
+          "pattern": "^ALT-[0-9]{6}$",
+          "type": "string"
+        },
+        "alert_key": {
+          "pattern": "^ALT-[0-9]{6}$",
+          "type": "string"
+        },
+        "changed": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "const": "status"
+            }
+          ],
+          "type": "array"
+        },
+        "previous_status": {
+          "enum": [
+            "active",
+            "acknowledged",
+            "closed"
+          ]
+        },
+        "status": {
+          "enum": [
+            "acknowledged",
+            "closed"
+          ]
+        }
+      },
+      "required": [
+        "alert_key",
+        "alert_code",
+        "previous_status",
+        "status",
+        "changed"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://kody-w.github.io/static-telemetry/api/v1/schemas/write-receipt.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "else": {
+        "properties": {
+          "result": {
+            "$ref": "#/$defs/updateResult"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "create"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "result": {
+            "$ref": "#/$defs/createResult"
+          }
+        }
+      }
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "changed": {
+              "const": true
+            },
+            "replayed": {
+              "const": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "changed": {
+              "const": false
+            },
+            "replayed": {
+              "const": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "properties": {
+    "changed": {
+      "type": "boolean"
+    },
+    "command_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "entity": {
+      "const": "alerts"
+    },
+    "issue_node_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_+=/\\-]+$",
+      "type": "string"
+    },
+    "issue_number": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "ok": {
+      "const": true
+    },
+    "operation": {
+      "enum": [
+        "create",
+        "update"
+      ]
+    },
+    "read_url": {
+      "format": "uri",
+      "type": "string"
+    },
+    "receipt_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "replayed": {
+      "type": "boolean"
+    },
+    "repository_id": {
+      "const": 1308256480
+    },
+    "repository_node_id": {
+      "const": "R_kgDOTfpo4A"
+    },
+    "result": {
+      "type": "object"
+    },
+    "schema": {
+      "const": "telemetry-write-receipt/1.0"
+    }
+  },
+  "required": [
+    "schema",
+    "ok",
+    "receipt_id",
+    "repository_id",
+    "repository_node_id",
+    "issue_node_id",
+    "issue_number",
+    "command_sha256",
+    "operation",
+    "entity",
+    "changed",
+    "replayed",
+    "result",
+    "read_url"
+  ],
+  "title": "Static Telemetry write receipt",
+  "type": "object"
+}

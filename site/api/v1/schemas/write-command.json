@@ -1,0 +1,124 @@
+{
+  "$id": "https://kody-w.github.io/static-telemetry/api/v1/schemas/write-command.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The complete command accepted in one approved GitHub Issue JSON fence.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "entity": {
+          "const": "alerts"
+        },
+        "operation": {
+          "const": "create"
+        },
+        "record": {
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "required": [
+                "sensor_code"
+              ]
+            },
+            {
+              "required": [
+                "sensor_id"
+              ]
+            }
+          ],
+          "properties": {
+            "alert_type": {
+              "pattern": "^[a-z][a-z0-9_]{2,39}$",
+              "type": "string"
+            },
+            "note": {
+              "default": "Manual operator observation.",
+              "maxLength": 400,
+              "minLength": 2,
+              "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9 .,;:'\\\"!?%/()\\-]{0,398}[A-Za-z0-9.,;:'\\\"!?%/()\\-])$",
+              "type": "string"
+            },
+            "sensor_code": {
+              "pattern": "^TEL-[0-9]{4}$",
+              "type": "string"
+            },
+            "sensor_id": {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            "severity": {
+              "default": "warning",
+              "enum": [
+                "info",
+                "warning",
+                "critical"
+              ]
+            },
+            "threshold": {
+              "default": 0.0,
+              "maximum": 1000000.0,
+              "minimum": -1000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "alert_type"
+          ],
+          "type": "object"
+        },
+        "schema": {
+          "const": "telemetry-write/1.0"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "entity",
+        "record"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "entity": {
+          "const": "alerts"
+        },
+        "operation": {
+          "const": "update"
+        },
+        "record": {
+          "additionalProperties": false,
+          "properties": {
+            "alert_code": {
+              "pattern": "^ALT-[0-9]{6}$",
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "acknowledged",
+                "closed"
+              ]
+            }
+          },
+          "required": [
+            "alert_code",
+            "status"
+          ],
+          "type": "object"
+        },
+        "schema": {
+          "const": "telemetry-write/1.0"
+        }
+      },
+      "required": [
+        "schema",
+        "operation",
+        "entity",
+        "record"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "Static Telemetry write command"
+}

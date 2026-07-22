@@ -2696,6 +2696,7 @@
   ],
   "sensor_code": "TEL-0015",
   "sensor_id": "32856cd2-9f0e-5353-b766-8848866c50c2",
+  "sensor_key": "TEL-0015",
   "sensor_type": "ambient_humidity",
   "unit": "%RH"
 }

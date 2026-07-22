@@ -2696,6 +2696,7 @@
   ],
   "sensor_code": "TEL-0009",
   "sensor_id": "1dcae0d7-5aa2-506e-b2d0-f58f8cd6a8c1",
+  "sensor_key": "TEL-0009",
   "sensor_type": "battery_charge",
   "unit": "%"
 }
